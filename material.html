@@ -16,18 +16,28 @@
   <a href="material.html">Material y configuración</a>
 </nav>
 <main>
-  <section class="card">
-    <table>
-      <tr><th>Elemento</th><th>Detalle</th></tr>
-      <tr><td>Avión</td><td>Por confirmar en el diario</td></tr>
-      <tr><td>Controladora</td><td>Matek F765-WING (F7, con scripting Lua)</td></tr>
-      <tr><td>Firmware</td><td>ArduPlane, con el script <code>plane_aerobatics.lua</code></td></tr>
-      <tr><td>Emisora / enlace</td><td>RadioMaster TX16S con módulo ExpressLRS</td></tr>
-      <tr><td>Baterías</td><td>4S, capacidad según el avión elegido</td></tr>
-    </table>
-    <p>Esta página se irá completando a medida que el proyecto avance: parámetros clave,
-    ajustes de los controladores y la secuencia de maniobras programada.</p>
+  <div class="grid">
+    <section class="pieza"><img src="img/waco.jpg" alt="Dynam Waco rojo en vuelo"><div>
+      <h3>Avión: Dynam Waco</h3><p>Biplano rojo. La plataforma acrobática del proyecto.</p></div></section>
+    <section class="pieza"><img src="img/f765.jpg" alt="Controladora Matek F765-WING"><div>
+      <h3>Controladora: Matek F765-WING</h3><p>F7 con scripting Lua, necesaria para el script de acrobacias de ArduPlane.</p></div></section>
+    <section class="pieza"><img src="img/xr3.jpg" alt="Receptor ExpressLRS XR3"><div>
+      <h3>Receptor: ELRS XR3-DB</h3><p>Enlace de radio y telemetría ExpressLRS con la emisora RadioMaster TX16S.</p></div></section>
+    <section class="pieza"><img src="img/gps.jpg" alt="Módulo GPS Matek con brújula"><div>
+      <h3>GPS Matek con brújula</h3><p>Posición y rumbo para el piloto automático.</p></div></section>
+    <section class="pieza"><img src="img/pitot.jpg" alt="Sensor de velocidad Matek ASPD-4525 con tubo pitot"><div>
+      <h3>Velocidad: Matek ASPD-4525</h3><p>Sensor digital de velocidad aerodinámica con tubo pitot.</p></div></section>
+    <section class="pieza"><img src="img/walksnail.jpg" alt="Sistema de vídeo digital Walksnail Avatar HD"><div>
+      <h3>Vídeo: Walksnail Avatar HD</h3><p>Sistema de vídeo digital con OSD de ArduPlane en las gafas.</p></div></section>
+  </div>
+  <section class="card" style="margin-top:1.2rem">
+    <h2>Configuración</h2>
+    <p>Firmware ArduPlane con el script <code>plane_aerobatics.lua</code>. Esta sección se irá
+    completando a medida que el proyecto avance: parámetros clave, ajustes de los controladores
+    y la secuencia de maniobras programada.</p>
   </section>
+  <p class="creditos">Fotografías de producto de los fabricantes y distribuidores (Dynam, Matek,
+  RadioMaster, Walksnail), a modo ilustrativo hasta sustituirlas por fotos propias del montaje.</p>
 </main>
 <footer>Proyecto personal de aeromodelismo · Publicado con GitHub Pages</footer>
 </body>
