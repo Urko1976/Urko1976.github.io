@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué son los vuelos acrobáticos autónomos en ArduPlane</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Qué son los vuelos acrobáticos autónomos en ArduPlane</h1>
+  <p>Cómo un piloto automático puede volar una tabla acrobática él solo</p>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="capacidades.html">Acrobacias autónomas</a>
+  <a href="material.html">Material y configuración</a>
+</nav>
+<main>
+  <section class="card">
+    <h2>La idea en una frase</h2>
+    <p>ArduPlane, el piloto automático de código abierto, puede ejecutar maniobras acrobáticas
+    programadas mediante un script Lua llamado <code>plane_aerobatics.lua</code> que vive en la
+    tarjeta microSD de la controladora. No es un «modo estabilizado» más: el script toma el
+    control de las velocidades de alabeo, cabeceo y guiñada y guía el avión siguiendo una
+    trayectoria tridimensional precisa, referenciada a tierra con el GPS, como si un piloto
+    invisible volara una tabla de concurso.</p>
+    <p><img src="img/airshow.jpg" alt="Secuencia acrobática completa dibujada en tres dimensiones"></p>
+    <p class="creditos">Imagen: secuencia «SuperAirshow» de la documentación de ArduPilot.</p>
+  </section>
+
+  <section class="card">
+    <h2>Dos maneras de lanzarlo</h2>
+    <p><strong>En misión automática.</strong> En Mission Planner se inserta un elemento
+    <code>SCRIPT_TIME</code> entre dos waypoints: lleva el número de la maniobra, un tiempo
+    máximo de seguridad y hasta cuatro parámetros que definen su tamaño —radio del looping,
+    longitud del tonel, número de repeticiones…—. Al llegar ahí, el script alinea la maniobra
+    con la trayectoria entre los waypoints y la ejecuta; al terminar, la misión continúa.</p>
+    <p><strong>Desde un interruptor de la emisora.</strong> Con dos canales asignados —uno
+    selecciona la maniobra y otro la dispara— se puede lanzar cualquier figura o secuencia
+    completa en pleno vuelo, en modos como ACRO, FBWA o CRUISE, y abortarla al instante
+    bajando el interruptor o cambiando de modo. Esta es la vía que usaremos al principio,
+    figura a figura y con altura de sobra.</p>
+  </section>
+
+  <section class="card">
+    <h2>El catálogo de maniobras</h2>
+    <p>El script trae más de treinta figuras listas para usar, cada una con su número. Algunas
+    de las más conocidas:</p>
+    <table>
+      <tr><th>Maniobra</th><th>En qué consiste</th></tr>
+      <tr><td>Looping</td><td>Rizo vertical completo, con radio y número de vueltas ajustables.</td></tr>
+      <tr><td>Tonel en línea recta</td><td>Rotación sobre el eje longitudinal manteniendo la trayectoria.</td></tr>
+      <tr><td>Ocho cubano</td><td>Medio looping, medio tonel, medio looping: la figura clásica de exhibición.</td></tr>
+      <tr><td>Immelmann</td><td>Medio looping hacia arriba y medio tonel para salir nivelado en sentido contrario, ganando altura.</td></tr>
+      <tr><td>Split-S</td><td>Medio tonel y medio looping hacia abajo: cambio de sentido perdiendo altura.</td></tr>
+      <tr><td>Círculo con toneles</td><td>Un círculo completo mientras el avión va girando sobre su eje.</td></tr>
+      <tr><td>Humpty Bump</td><td>Subida vertical, media vuelta en la cima y bajada vertical: figura de cambio de sentido en la caja acrobática.</td></tr>
+      <tr><td>Caja vertical</td><td>Rectángulo en el plano vertical, con esquinas de radio definido.</td></tr>
+      <tr><td>Ocho perezoso / a escala</td><td>Ochos horizontales enlazados, como los de las tablas clásicas.</td></tr>
+      <tr><td>Tonel de 4 u 8 puntos</td><td>Tonel con paradas en los puntos cardinales, como en competición F3A.</td></tr>
+      <tr><td>Vuelo a cuchillo y paso lateral</td><td>Tramos con las alas verticales, sostenidos con timón de dirección.</td></tr>
+      <tr><td>Resbalamiento de cola (stall turn)</td><td>Subida vertical hasta casi pararse y caída de morro girando sobre la guiñada.</td></tr>
+    </table>
+    <p>Y además de figuras sueltas, se pueden cargar <strong>secuencias completas</strong> tipo
+    tabla F3A o exhibición aérea como archivos de texto en la microSD, y ejecutarlas de una
+    sola vez. Un parámetro, <code>AEROM_PATH_SCALE</code>, escala el tamaño de toda la tabla
+    para adaptarla a la potencia del avión.</p>
+  </section>
+
+  <section class="card">
+    <h2>Qué exige al avión (y al piloto)</h2>
+    <p>La documentación es clara: hace falta un avión realmente acrobático, con los
+    controladores de velocidad angular bien ajustados en los tres ejes —incluido el de guiñada,
+    que se autoajusta ejercitando el timón— y capaz de volar a cuchillo. Antes de dejar que el
+    script mande, el avión debe volar bien en modo ACRO en manos del piloto, y este debe ser
+    capaz de retomar el control en actitud inusual si algo va mal.</p>
+    <p>También hacen falta una controladora F7 o H7 con scripting activado, GPS para seguir la
+    trayectoria referenciada a tierra, y altura: la recomendación oficial es no intentar la
+    primera figura por debajo de unos 60 metros. Si la trayectoria no se está cumpliendo dentro
+    del margen de error —por falta de ajuste o de potencia—, la maniobra se aborta sola.</p>
+    <p>Ese es exactamente el camino de este proyecto: montar la electrónica en el Waco,
+    ajustarlo en ACRO, y después ir probando figuras sueltas desde el interruptor, de la más
+    sencilla a la más compleja, documentándolo todo aquí.</p>
+    <p class="creditos">Fuente: documentación oficial de ArduPilot, «Scripted Aerobatics».</p>
+  </section>
+</main>
+<footer>Proyecto personal de aeromodelismo · Publicado con GitHub Pages</footer>
+</body>
+</html>
