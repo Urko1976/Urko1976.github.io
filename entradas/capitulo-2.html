@@ -52,8 +52,35 @@
     apuntar al morro —o declarar la orientación si apunta a otro sitio— antes de calibrar,
     porque si la placa está girada en planta el error se mezcla entre ejes y el avión se
     comporta raro en los giros.</p>
-    
-  
+
+    <h3>ArduPlane dentro de la placa y configuración base</h3>
+    <p class="fecha">25 de diciembre de 2026</p>
+    <p>La F765-WING de este avión llevaba INAV, así que el primer paso ha sido flashear
+    ArduPlane 4.7.3. Mission Planner no detectaba la placa en modo DFU —y el configurador
+    de INAV, abierto en segundo plano, ocupaba el puerto—, así que el flasheo se hizo desde
+    el propio configurador de INAV cargando el archivo <code>arduplane_with_bl.hex</code>
+    oficial para MatekF765-Wing. Al reconectar, el horizonte artificial ya respondía al
+    mover la placa en la mano.</p>
+    <p>Después, calibración completa del acelerómetro en las seis posiciones, superada a la
+    primera. El <em>Calibrate Level</em> queda pendiente para cuando la placa esté metida
+    en el avión y podamos apoyarlo en actitud de crucero.</p>
+    <p>Para la configuración base hemos replicado la lógica del avión autónomo que ya vuela:
+    receptor ELRS XR4 en MAVLink en el UART6 a 460800 baudios, con
+    <code>RSSI_TYPE=5</code> para que el RSSI viaje por la telemetría; GPS/brújula en el
+    UART3; vídeo Walksnail por MSP DisplayPort en el UART5; motor en S1, alerones en S3 y
+    S6, profundidad en S4 y dirección en S5; modos de vuelo en el canal 7. Lo que no se
+    copia del otro avión: PID, velocidades y calibraciones, que son de cada instalación.</p>
+    <p>El pitot ASPD-4525 y la brújula del GPS son ambos I2C. La placa tiene dos buses, así
+    que irán separados: brújula a DA1/CL1 y pitot a DA2/CL2, para que un problema en un
+    sensor no arrastre al otro.</p>
+    <p>Por último, el scripting: activado con <code>SCR_ENABLE=1</code>,
+    <code>SCR_HEAP_SIZE=250000</code> y <code>SCR_VM_I_COUNT=200000</code>, microSD de
+    32 GB en FAT32 con la carpeta <code>APM/scripts</code> y dentro el script oficial
+    <code>plane_aerobatics.lua</code> de la misma versión del firmware. Al arrancar, la
+    placa lo cargó y creó sus parámetros <code>AEROM_*</code>: el cerebro acrobático ya
+    está despierto, aunque todavía no tenga avión que mover. La batería será 4S de
+    2700 mAh.</p>
+
     <p><a href="capitulo-1.html">← Capítulo 1: la idea y el primer problema</a></p>
     <p><a href="../index.html">← Volver al inicio</a></p>
   </article>
