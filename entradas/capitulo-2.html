@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 2: la placa en la bahía y la nivelación — Acrobacias automáticas con ArduPlane</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <h1>Acrobacias automáticas con ArduPlane</h1>
+  <p>Diario de un proyecto de aeromodelismo, capítulo a capítulo</p>
+</header>
+<nav>
+  <a href="../index.html">Inicio</a>
+  <a href="../capacidades.html">Acrobacias autónomas</a>
+  <a href="../material.html">Material y configuración</a>
+</nav>
+<main>
+  <article>
+    <h2>Capítulo 2: la placa en la bahía y la nivelación</h2>
+    <h3>Sin alas, mejor acceso</h3>
+    <p class="fecha">25 de diciembre de 2026</p>
+    <p>Para tener mejor acceso he retirado las alas, y la controladora ya tiene su sitio:
+    dentro de la bahía del fuselaje, en su carcasa impresa en 3D, con la batería delante de
+    ella.</p>
+    <p><img src="../img/waco-sin-alas.jpg" alt="El Waco sin alas, con la bahía abierta y la controladora dentro"></p>
+    <p><img src="../img/f765-en-bahia.jpg" alt="Detalle de la Matek F765-WING en su carcasa dentro de la bahía"></p>
+    <p>Queda la duda que comentábamos: dentro de la bahía, la placa no queda perfectamente
+    nivelada respecto al suelo. Si por ejemplo quedara unos 10° picada, cuando la placa
+    estuviera paralela al suelo el morro apuntaría hacia abajo. ¿Cómo se corrige ese desfase
+    entre el vuelo nivelado del avión y la placa nivelada?</p>
+    <p>La respuesta es que se corrige en la calibración, no en el montaje. Hay tres niveles,
+    según cuánto desfase haya:</p>
+    <p><strong>Desfase pequeño, hasta unos 10°: <em>Calibrate Level</em>.</strong> Se monta la
+    placa como quepa, con la flecha apuntando al morro, y luego, con el avión apoyado en su
+    actitud de vuelo nivelado —no con el ala horizontal, sino como vuela en crucero, que en
+    un biplano clásico el fuselaje suele ir con algo de ángulo—, se pulsa
+    <em>Calibrate Level</em> en Mission Planner. ArduPilot guarda ese desfase y, a partir de
+    ahí, cuando el avión vuela nivelado el horizonte artificial marca cero aunque la placa
+    esté torcida dentro del fuselaje. Corrige cabeceo y alabeo hasta 10°.</p>
+    <p><strong>Desfase mayor de 10°: rotación personalizada.</strong> Si la placa quedara, por
+    ejemplo, 25° picada, se declara la rotación con <code>AHRS_ORIENTATION</code> en modo
+    Custom y los parámetros <code>CUST_ROT1_ROLL/PITCH/YAW</code>. Eso rota virtualmente la
+    IMU y la brújula, exige reiniciar y después hacer el <em>Calibrate Level</em>. Es lo que
+    se usa cuando la placa va de canto o boca abajo.</p>
+    <p><strong>Ajuste fino posterior: <code>AHRS_TRIM_X/Y</code>.</strong> Si tras los primeros
+    vuelos el avión tiende a trepar o picar un poco en FBWA con el trim centrado, se corrige
+    con décimas de grado en estos parámetros. Ojo con no confundirlo con
+    <code>TRIM_PITCH_CD</code>, que es trim de vuelo, no corrección de montaje.</p>
+    <p>Lo que no corrige ninguno de los tres es la guiñada: la flecha de la placa tiene que
+    apuntar al morro —o declarar la orientación si apunta a otro sitio— antes de calibrar,
+    porque si la placa está girada en planta el error se mezcla entre ejes y el avión se
+    comporta raro en los giros.</p>
+    
+  
+    <p><a href="capitulo-1.html">← Capítulo 1: la idea y el primer problema</a></p>
+    <p><a href="../index.html">← Volver al inicio</a></p>
+  </article>
+</main>
+<footer>Proyecto personal de aeromodelismo · Publicado con GitHub Pages</footer>
+<script data-goatcounter="https://urko1976.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
