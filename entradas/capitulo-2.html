@@ -52,7 +52,8 @@
     apuntar al morro —o declarar la orientación si apunta a otro sitio— antes de calibrar,
     porque si la placa está girada en planta el error se mezcla entre ejes y el avión se
     comporta raro en los giros.</p>
-
+    
+  
     <h3>ArduPlane dentro de la placa y configuración base</h3>
     <p class="fecha">25 de diciembre de 2026</p>
     <p>La F765-WING de este avión llevaba INAV, así que el primer paso ha sido flashear
@@ -80,6 +81,19 @@
     placa lo cargó y creó sus parámetros <code>AEROM_*</code>: el cerebro acrobático ya
     está despierto, aunque todavía no tenga avión que mover. La batería será 4S de
     2700 mAh.</p>
+
+    <h3>Cambio de GPS: Walksnail WS-M181</h3>
+    <p class="fecha">26 de diciembre de 2026</p>
+    <p>El GPS del Waco será finalmente un Walksnail WS-M181, en lugar del Matek M9N-5883
+    previsto al principio. Es un módulo diminuto —18×18 mm y unos 3–4 g— con chip GNSS
+    u-blox M10 multiconstelación (GPS, GLONASS, Galileo, BeiDou y QZSS) y brújula integrada
+    por I2C. Se alimenta a 5 V, nunca a 9 V, y el GPS va al UART3 como estaba previsto.</p>
+    <p><img src="../img/ws-m181.jpg" alt="GPS Walksnail WS-M181 en la mano"></p>
+    <p>La antena cerámica tiene que mirar al cielo. El módulo no lleva flecha de orientación
+    impresa, así que la orientación de la brújula se verificará en banco: con el módulo
+    conectado, se gira el avión a rumbos conocidos y se comprueba que el rumbo en Mission
+    Planner coincide; si hay un desfase fijo, se corrige con la orientación de brújula de
+    ArduPilot antes de calibrarla.</p>
 
     <p><a href="capitulo-1.html">← Capítulo 1: la idea y el primer problema</a></p>
     <p><a href="../index.html">← Volver al inicio</a></p>
