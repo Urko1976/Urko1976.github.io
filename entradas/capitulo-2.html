@@ -95,6 +95,32 @@
     Planner coincide; si hay un desfase fijo, se corrige con la orientación de brújula de
     ArduPilot antes de calibrarla.</p>
 
+    <h3>Enlace, sensores y nivelación</h3>
+    <p class="fecha">26 de diciembre de 2026</p>
+    <p>Con el receptor RadioMaster XR4 conectado, la radio cantó telemetría pero solo
+    aparecían diez sensores y el horizonte de OmniDeck no se movía. La causa: en la
+    Matek F765-WING los pads serigrafiados TX6/RX6 no son el SERIAL6 de ArduPilot, sino
+    el SERIAL7, y el pad RX6 necesita <code>BRD_ALT_CONFIG=1</code> para ser un RX de
+    UART de verdad. Corregido eso, aparecieron los veinticinco sensores y el horizonte
+    respondió al girar la placa. El mapa de puertos queda así: receptor en TX6/RX6 como
+    SERIAL7 MAVLink2 a 460800, GPS en TX3/RX3 como SERIAL4 a 38400 y vídeo Walksnail
+    en TX8/RX8 como SERIAL5 DisplayPort.</p>
+    <p>El GPS WS-M181 y su brújula quedaron conectados, la brújula a DA1/CL1 y el pitot
+    ASPD-4525 a DA2/CL2, cada uno en su bus I2C. La brújula se detecta como externa
+    QMC5883L y el rumbo responde al girar el módulo; el GPS marca «No Fix» dentro de
+    casa, como es de esperar. La calibración de brújula queda para hacerla en exterior
+    con todo montado en el avión.</p>
+    <p>El pitot va encastrado en la cara inferior del ala superior, con el tubo metálico
+    sobresaliendo por delante del borde de ataque y los tubos de silicona cortos. El avión
+    viajará montado, así que el cable I2C baja por el montante sin conectores que soltar.</p>
+    <p>Dos sustos de banco resueltos: el motor giró solo al conectar la batería porque la
+    salida de gas desarmada mandaba 1100 µs; bajando mínimo y trim a 1000, el variador
+    inicializa sin pitar y el motor queda quieto. Y el EKF3 estaba desactivado en la
+    configuración base pese a estar seleccionado como tipo de AHRS; activado y revisada
+    la configuración parámetro a parámetro.</p>
+    <p>Con la placa ya en su sitio dentro de la bahía, se hizo el Calibrate Level con el
+    avión en actitud de crucero sobre la mesa. El horizonte artificial quedó nivelado.</p>
+
     <p><a href="capitulo-1.html">← Capítulo 1: la idea y el primer problema</a></p>
     <p><a href="../index.html">← Volver al inicio</a></p>
   </article>
