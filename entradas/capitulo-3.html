@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 3: memoria, sensores y brújula — Acrobacias automáticas con ArduPlane</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <h1>Acrobacias automáticas con ArduPlane</h1>
+  <p>Diario de un proyecto de aeromodelismo, capítulo a capítulo</p>
+</header>
+<nav>
+  <a href="../index.html">Inicio</a>
+  <a href="../capacidades.html">Acrobacias autónomas</a>
+  <a href="../material.html">Material y configuración</a>
+</nav>
+<main>
+  <article>
+    <h2>Capítulo 3: memoria, sensores y brújula</h2>
+    <h3>El avión, montado</h3>
+    <p class="fecha">28 de diciembre de 2026</p>
+    <p>El Waco ya está montado entero, con las alas puestas y la bahía abierta para seguir trabajando dentro.</p>
+    <p><img src="../img/waco-montado-arriba.jpg" alt="El Waco montado visto desde arriba, con la bahía abierta"></p>
+    <p><img src="../img/waco-montado-frente.jpg" alt="El Waco montado de frente desde arriba, con la bahía abierta"></p>
+    <p>Y el pitot, encastrado en la cara inferior del ala superior, con sus tubos de silicona y el sensor embutido.</p>
+    <p><img src="../img/pitot-ala.jpg" alt="Detalle del pitot encastrado en el ala superior, con tubos y sensor"></p>
+    <h3>El EKF3 y la memoria: una pelea por la RAM</h3>
+    <p class="fecha">28 de diciembre de 2026</p>
+    <p>El aviso «AHRS: not using configured AHRS type» seguía apareciendo pese a activar el EKF3, y el parámetro volvía a cero tras cada reinicio. La causa era la memoria: el heap de scripting Lua estaba en 250000 y no quedaba RAM para el EKF3.</p>
+    <p>Bajando el heap a 100000 el EKF3 arrancó solo, pero el script de acrobacias dejó de cargar. A 220000 el script cargó y el EKF3 cayó. El equilibrio llegó bajando además <code>LOG_FILE_BUFSIZE</code> de 80 a 8: script y EKF3 conviven.</p>
+    <p>El log de banco lo confirma: EKF3 fusionando, actitud en los tres ejes, brújula sana y pitot midiendo hasta 40,7 m/s al soplar. El pitot queda en uso.</p>
+    <h3>Igualar la configuración al avión que ya vuela</h3>
+    <p class="fecha">28 de diciembre de 2026</p>
+    <p>Comparando parámetro a parámetro con el avión que ya vuela se igualaron armado y pitot por interruptor, auto-trim de servos, nivel de autotune, <code>FLIGHT_OPTIONS=5122</code>, desarmado tras aterrizar a los 6 segundos, un log por armado, el OSD de las gafas con cambio de pantalla automático y los parámetros de despegue como punto de partida. Queda pendiente el trim de gas centrado que pide un PreArm nuevo.</p>
+    <h3>Brújula calibrada</h3>
+    <p class="fecha">28 de diciembre de 2026</p>
+    <p>La calibración de brújula en exterior llegaba al 100% y volvía a empezar: no pasaba el criterio de calidad. Con fitness en <em>Relaxed</em> terminó, y con el avión apuntando al norte el rumbo en el mapa era coherente.</p>
+    <p>Queda: interruptores de armado y pitot, trim de gas, centro de gravedad y vídeo en gafas. Después, a volar en FBWA.</p>
+    <p><a href="capitulo-2.html">← Capítulo 2: la placa en la bahía y la nivelación</a></p>
+    <p><a href="../index.html">← Volver al inicio</a></p>
+  </article>
+</main>
+<footer>Proyecto personal de aeromodelismo · Publicado con GitHub Pages</footer>
+<script data-goatcounter="https://urko1976.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
